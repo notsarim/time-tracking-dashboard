@@ -1,0 +1,346 @@
+/* 1. Use a more-intuitive box-sizing model */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* 2. Remove default margin */
+*:not(dialog) {
+  margin: 0;
+}
+
+/* 3. Enable keyword animations */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    interpolate-size: allow-keywords;
+  }
+}
+
+body {
+  /* 4. Increase line-height */
+  line-height: 1.5;
+  /* 5. Improve text rendering */
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 6. Improve media defaults */
+img,
+picture,
+video,
+canvas,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+/* 7. Inherit fonts for form controls */
+input,
+button,
+textarea,
+select {
+  font: inherit;
+}
+
+/* 8. Avoid text overflows */
+p,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  overflow-wrap: break-word;
+}
+
+/* 9. Improve line wrapping */
+p {
+  text-wrap: pretty;
+}
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  text-wrap: balance;
+}
+
+:root {
+  /* Primary Colors */
+  --color-purple-600: hsl(246, 80%, 60%);
+  --color-orange-300: hsl(15, 100%, 70%);
+  --color-blue-300: hsl(195, 74%, 62%);
+  --color-pink-400: hsl(348, 100%, 68%);
+  --color-green-400: hsl(145, 58%, 55%);
+  --color-purple-700: hsl(264, 64%, 52%);
+  --color-yellow-300: hsl(43, 84%, 65%);
+
+  /* Neutral Colors */
+  --color-navy-950: hsl(226, 43%, 10%);
+  --color-navy-900: hsl(235, 46%, 20%);
+  --color-purple-500: hsl(235, 45%, 61%);
+  --color-navy-200: hsl(236, 100%, 87%);
+  --color-neutral-100: hsl(0, 0%, 87%);
+
+  /* Typography */
+  --font-family: "Rubik", sans-serif;
+  --font-weight-light: 300;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+
+  --card-border-radius: 1.2rem;
+}
+
+main {
+  background-color: var(--color-navy-950);
+
+  font-family: var(--font-family);
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 2rem 0;
+  width: 90%;
+  margin: 0 auto;
+}
+
+h1 {
+  font-weight: var(--font-weight-light);
+  font-size: 1.25rem;
+}
+
+.report-for {
+  font-weight: var(--font-weight-light);
+  font-size: 0.875rem;
+}
+
+.card {
+  margin-inline: auto;
+  color: var(--color-neutral-100);
+  width: 100%;
+}
+
+.card-header {
+  background-color: var(--color-purple-600);
+
+  padding: 2rem;
+  border-radius: var(--card-border-radius);
+
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: max-content auto;
+
+  position: relative;
+}
+
+.user-name {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+
+  color: white;
+}
+
+.user-photo {
+  display: inline-block;
+  border-radius: 50%;
+  border: 2px solid white;
+  width: 4.25rem;
+}
+
+.card-content {
+  background-color: var(--color-navy-900);
+  padding: 2rem 1rem 0.25rem 1rem;
+  margin-top: -1.85rem;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-end;
+
+  border-radius: var(--card-border-radius);
+
+  position: relative;
+}
+
+.title-card .card-header {
+  z-index: 2;
+}
+
+.title-card .card-content {
+  z-index: 1;
+  flex-direction: row;
+}
+
+.info-card {
+  display: grid;
+  align-items: stretch;
+}
+
+.info-card > .card-header {
+  z-index: 1;
+
+  grid-area: 1/1/2/2;
+  width: 100%;
+}
+
+.info-card > .card-content {
+  grid-area: 1/1/2/2;
+  padding: 1.5rem;
+  z-index: 2;
+  margin: auto;
+  margin-top: 2rem;
+  width: 100%;
+
+  align-items: center;
+
+  /* transform: translateY(-1rem); */
+}
+
+.card-header-img {
+  position: absolute;
+  top: 0;
+  right: 1rem;
+}
+
+.activity {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 0.2rem;
+  justify-content: space-between;
+}
+
+.activity-name {
+  font-size: 1rem;
+}
+
+.activity-hours-current {
+  font-size: 2rem;
+}
+
+.activity-hours {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  width: 100%;
+}
+
+.card-header-work {
+  background-color: var(--color-orange-300);
+}
+
+.card-header-play {
+  background-color: var(--color-navy-200);
+}
+
+.card-header-study {
+  background-color: var(--color-pink-400);
+}
+
+.card-header-exercise {
+  background-color: var(--color-green-400);
+}
+
+.card-header-social {
+  background-color: var(--color-purple-600);
+}
+
+.card-header-self-care {
+  background-color: var(--color-yellow-300);
+}
+
+.btn-date-filter.active {
+  color: var(--color-neutral-100);
+}
+
+.btn {
+  background-color: transparent;
+  border: none;
+  color: rgb(98, 109, 197);
+  padding: 1rem;
+  font-size: 1rem;
+}
+
+.btn:hover {
+  color: white;
+}
+
+@media (min-width: 768px) {
+  main {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+  }
+
+  .card {
+    grid-template-rows: 2rem 1fr;
+    width: 100%;
+    height: 100%;
+  }
+
+  .card-header {
+    grid-row: 1/3;
+  }
+
+  .card-content {
+    grid-row: 2/3;
+  }
+
+  .container {
+    display: grid;
+    min-width: 700px;
+    width: 80%;
+    grid-template-columns: auto 1fr 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    gap: 1.2rem;
+    align-items: stretch;
+  }
+
+  .title-card {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    height: 100%;
+  }
+
+  .activity-hours {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+  }
+
+  .title-card .card-header {
+    display: flex;
+    flex-direction: column;
+    gap: 1.9rem;
+    padding-bottom: 4rem;
+  }
+
+  .title-card .card-content {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .btn-date-filter {
+    padding: 0.5rem;
+  }
+
+  .activity-hours-last {
+    display: block;
+  }
+
+  .info-card {
+    min-width: 15rem;
+  }
+
+  h1 {
+    font-size: 2rem;
+  }
+}
